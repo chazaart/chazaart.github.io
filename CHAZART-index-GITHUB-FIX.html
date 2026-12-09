@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Loading screen: duration in ms (2000 = 2 seconds). Set once=false to show it on every visit. */
+var LOADER_MS=2000,once=true;
+try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(once&&sessionStorage.getItem('cz-seen'))){var h=document.documentElement;h.classList.add('loading');h.style.setProperty('--ms',LOADER_MS+'ms')}}catch(e){}
+</script>
+<title>CHAZART — Creative Design Portfolio</title>
+<meta name="color-scheme" content="light">
+<meta name="description" content="Explore CHAZART, an independent creative design portfolio featuring graphic design, poster artwork, illustration, typography and visual experiments.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#f4f4f0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CHAZART — Creative Design Portfolio">
+<meta property="og:description" content="Explore selected vehicle wrap graphics, poster design, illustration and brand identity by CHAZART.">
+<meta property="og:image" content="logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CHAZART — Creative Design Studio">
+<meta name="twitter:description" content="Explore the CHAZART creative design portfolio.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f4f0;--surface:#e7e7e1;--line:#d8d8d1;--text:#0b0b0a;--muted:#62625c;--lime:#c6ff3d;--ink:#0b0b0a;--accent-text:#4d6a00;--max:1240px;--r:4px;--display:"Archivo Black","DM Sans",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "DM Sans",system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+::selection{background:var(--lime);color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+dialog :focus-visible,.contact :focus-visible{outline-color:var(--lime)}
+.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px}.skip:focus{left:16px;z-index:100;background:var(--lime);color:var(--ink);padding:8px 14px;border-radius:var(--r)}
+
+/* Header */
+header{position:sticky;top:0;z-index:30;background:rgba(244,244,240,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;gap:32px}
+.brand{display:flex;align-items:center;gap:10px;font:22px var(--display);letter-spacing:-.02em;margin-right:auto}
+.brand img{width:38px;height:38px;object-fit:contain}
+.links{display:flex;gap:32px;color:#3a3a36;font-size:15px}
+.links a:hover{color:var(--accent-text)}
+.menu{display:none;background:none;color:var(--text);border:1px solid var(--line);border-radius:var(--r);padding:9px 14px;font:inherit;font-size:14px;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 24px;border-radius:var(--r);border:1px solid var(--ink);font-weight:700;font-size:15px;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.primary{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.btn.primary:hover{background:var(--ink);color:var(--lime)}
+.nav .btn{padding:10px 18px}
+
+/* Marquee under header */
+.mqwrap{border-bottom:1px solid var(--line)}
+.mq{overflow:hidden;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mqtrack{display:flex;align-items:center;width:max-content;animation:mq 45s linear infinite}
+.mq:hover .mqtrack{animation-play-state:paused}
+.mqtrack .mqbrand{display:flex;align-items:center;gap:16px;margin-right:56px;color:var(--text);font:22px var(--display);letter-spacing:-.03em;white-space:nowrap}
+.mqtrack .mqbrand img{width:42px;height:42px;object-fit:contain;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:48px;min-height:min(calc(100svh - 205px),800px);padding:56px 0 72px}
+h1{font:clamp(46px,5.8vw,86px)/.95 var(--display);letter-spacing:-.03em;margin:0 0 28px}
+h1 em{font-style:normal;color:var(--accent-text)}
+.lead{max-width:44ch;color:#4a4a45;font-size:18px;margin:0 0 34px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.status{display:flex;align-items:center;gap:10px;margin:36px 0 0;color:var(--muted);font-size:14px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent-text);box-shadow:0 0 0 4px rgba(77,106,0,.15)}
+.featured{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}
+.featured li:nth-child(2){margin-top:56px}.featured li:nth-child(3){margin-top:112px}
+.feat{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.feat img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--surface);border-radius:var(--r);transition:transform .5s}
+.feat:hover img{transform:translateY(-6px)}
+.feat span{display:block;margin-top:10px;font-size:14px;color:var(--muted)}
+
+/* Sections */
+section{padding:96px 0;border-top:1px solid var(--line)}
+h2{font:clamp(38px,5.4vw,68px)/1 var(--display);letter-spacing:-.025em;margin:0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+
+/* Work */
+.work-group{margin-top:58px}
+.work-group:first-child{margin-top:0}
+.group-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin:0 0 24px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.group-head h3{font:clamp(22px,2.8vw,34px) var(--display);letter-spacing:-.025em;margin:0}
+.group-head span{color:var(--muted);font-size:14px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 20px}
+.grid li{min-width:0;transition:opacity .3s}
+.grid:has(.work:hover) li:not(:hover){opacity:.65}
+.work{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.thumb{display:block;min-height:180px;background:var(--surface);overflow:hidden;border-radius:var(--r)}
+.thumb img{display:block;width:100%;height:auto;transition:transform .6s}
+.work:hover .thumb img{transform:scale(1.03)}
+/* Animated frame is intentionally reserved for poster-design pieces only. */
+@property --poster-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+.thumb.poster-frame{position:relative;isolation:isolate;overflow:visible;padding:3px;background:var(--surface)}
+.thumb.poster-frame img{position:relative;z-index:1;border-radius:2px}
+.thumb.poster-frame:after{content:"";position:absolute;inset:0;padding:2px;border-radius:var(--r);background:conic-gradient(from var(--poster-angle),#c6ff3d,#fff4a8,#8d9cff,#c6ff3d 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:posterBorder 5s linear infinite;pointer-events:none;z-index:2}
+@keyframes posterBorder{to{--poster-angle:360deg}}
+@media(prefers-reduced-motion:reduce){.thumb.poster-frame:after{animation:none}}
+.cap{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding-top:12px}
+.cap b{font-weight:700}
+.cap span{color:var(--muted);font-size:14px;text-align:right}
+
+/* Viewer */
+dialog{padding:0;border:1px solid var(--line);background:#111;color:#f1f0eb;width:min(1100px,94vw);max-height:92vh;overflow:hidden;border-radius:var(--r)}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,.7fr)}
+dialog::backdrop{background:rgba(5,5,5,.82);backdrop-filter:blur(10px)}
+.vimg{display:grid;place-items:center;background:#080808;min-height:300px}
+.vimg img{display:block;max-width:100%;max-height:90vh;object-fit:contain}
+.vcopy{display:flex;flex-direction:column;justify-content:flex-end;gap:12px;padding:28px}
+.vcopy p{margin:0;color:#aaa;font-size:15px}
+.vcopy .meta{color:var(--lime);font-size:14px}
+.vcopy h3{font:clamp(24px,3.4vw,38px)/1.05 var(--display);letter-spacing:-.02em;margin:0}
+.vnav{display:flex;gap:8px;margin-top:14px}
+.vnav button{flex:1;padding:11px;background:none;color:#f1f0eb;border:1px solid #3a3a36;border-radius:var(--r);font:500 14px "DM Sans",sans-serif;cursor:pointer}
+.vnav button:hover{border-color:var(--lime);color:var(--lime)}
+
+/* About */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:80px;align-items:start}
+.statement{font:500 clamp(26px,3.4vw,42px)/1.25 "DM Sans",sans-serif;letter-spacing:-.02em;margin:0}
+.statement strong{background:var(--lime);color:var(--ink);font-weight:500;padding:0 .15em}
+.aside{color:var(--muted);padding-top:10px}
+.aside p{margin:0 0 18px}
+
+/* Services */
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{display:grid;grid-template-columns:1fr 1.2fr;gap:32px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line)}
+.rows h3{font:clamp(22px,2.8vw,34px) var(--display);letter-spacing:-.02em;margin:0;transition:color .2s}
+.rows li:hover h3{color:var(--accent-text)}
+.rows p{margin:0;color:var(--muted)}
+
+/* Contact */
+.contact{background:var(--ink);color:#f1f0eb;border-top:0}
+.contact h2{font-size:clamp(46px,8vw,104px);margin-bottom:28px}
+.contact .lead{color:#b4b4ad;margin-bottom:34px}
+.contact .btn{border-color:#55554f;color:#f1f0eb}
+.contact .btn:hover{background:#f1f0eb;color:var(--ink)}
+.contact .btn.primary{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.contact .btn.primary:hover{background:#d9ff7d;color:var(--ink)}
+.channels{display:flex;flex-wrap:wrap;gap:12px 48px;margin:48px 0 0;padding:32px 0 0;border-top:1px solid #2a2a27;list-style:none}
+.channels small{display:block;color:#9a9a94;font-size:14px}
+.channels a{font-size:20px;font-weight:700;border-bottom:2px solid transparent}
+.channels a:hover{border-color:var(--lime)}
+
+footer{padding:28px 0;color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a:hover{color:var(--accent-text)}
+
+/* Loader */
+.loader{display:none}
+html.loading{overflow:hidden}
+html.loading .loader{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;perspective:500px;background:var(--ink);color:#f1f0eb;transition:opacity .5s,visibility .5s}
+.loader.done{opacity:0;visibility:hidden}
+.loader img{width:96px;height:96px;object-fit:contain;filter:invert(1) drop-shadow(0 8px 20px rgba(210,220,235,.3))}
+.loader b{font:28px var(--display);letter-spacing:-.02em}
+.bar{width:min(220px,60vw);height:3px;background:#2a2a27;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime);transform:scaleX(0);transform-origin:left;animation:fill var(--ms,2s) cubic-bezier(.6,0,.3,1) forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr;gap:28px}.hero{grid-template-columns:1fr;min-height:0;padding:40px 0 64px}}
+@media(max-width:720px){
+.wrap{width:calc(100% - 32px)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.cap{display:block}.cap span{display:block;text-align:left;margin-top:3px;font-size:12px}
+.nav{height:64px;position:relative}
+.menu{display:block}.nav>.btn{display:none}
+.links{display:none;position:absolute;top:64px;left:-16px;right:-16px;background:var(--bg);flex-direction:column;gap:18px;padding:22px 16px;border-bottom:1px solid var(--line)}
+.links.open{display:flex}
+section{padding:64px 0}
+.grid{columns:1}
+.mq{padding:16px 0}.mqtrack .mqbrand{font-size:18px;gap:12px;margin-right:36px}.mqtrack .mqbrand img{width:34px;height:34px}
+.rows li{grid-template-columns:1fr;gap:8px}
+dialog[open]{grid-template-columns:1fr;overflow:auto}
+.vimg{min-height:180px}.vimg img{max-height:62vh}
+.vcopy{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="loader" id="loader" role="status" aria-label="Loading"><img src="logo.png" alt=""><b>CHAZART</b><div class="bar"><i></i></div></div>
+<a class="skip" href="#work">Skip to work</a>
+<header><div class="wrap nav">
+  <a class="brand" href="#top"><img src="logo.png" alt="">CHAZART</a>
+  <button class="menu" id="menuBtn" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav class="links" id="links" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+  <a class="btn primary" href="#contact">Start a project</a>
+</div></header>
+<div class="mqwrap" aria-hidden="true"><div class="mq"><div class="mqtrack" id="mq"></div></div></div>
+
+<main id="top">
+<div class="wrap hero">
+  <div>
+    <h1>Make noise<br>visually<em>.</em></h1>
+    <p class="lead">CHAZART is an independent creative design studio exploring vehicle wrap graphics, poster design, illustration and brand identity. Built to stand out, made to be remembered.</p>
+    <div class="actions"><a class="btn primary" href="#work">View selected work</a><a class="btn" href="#contact">Start a project</a></div>
+    <p class="status"><i></i>Open for creative projects. Independent practice in Indonesia.</p>
+  </div>
+  <ul class="featured" id="feat" aria-label="Featured work"></ul>
+</div>
+
+<section id="work"><div class="wrap">
+  <div class="head"><h2>Selected work</h2></div>
+  <div id="workGroups"></div>
+</div></section>
+
+<dialog id="viewer" aria-labelledby="vTitle">
+  <div class="vimg"><img id="vImg" alt=""></div>
+  <div class="vcopy">
+    <p class="meta" id="vMeta"></p><h3 id="vTitle"></h3><p id="vDesc"></p>
+    <div class="vnav"><button id="prev" aria-label="Previous work">Previous</button><button id="next" aria-label="Next work">Next</button><button id="close">Close</button></div>
+  </div>
+</dialog>
+
+<section id="about"><div class="wrap">
+  <div class="head"><h2>Not here to blend in.</h2></div>
+  <div class="about">
+    <p class="statement">We turn ideas into <strong>visual statements.</strong> From raw concepts to finished artwork, CHAZART explores the space between graphic design, visual culture and creative experimentation.</p>
+    <div class="aside"><p>An independent creative design identity focused on expressive composition, strong typography, striking imagery and purposeful visual storytelling.</p><p>Every project starts with a point of view. Every detail has a reason.</p></div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="head"><h2>What we make</h2></div>
+  <ul class="rows">
+    <li><h3>Vehicle wrap design</h3><p>Custom automotive graphics, racing liveries and vehicle visual concepts.</p></li>
+    <li><h3>Poster design</h3><p>Music, event, campaign and editorial poster compositions.</p></li>
+    <li><h3>Brand identity</h3><p>Logo systems, art direction and visual language.</p></li>
+    <li><h3>Illustration</h3><p>Character artwork, mascot illustrations and expressive graphic visuals.</p></li>
+  </ul>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Let's make<br>it happen.</h2>
+  <p class="lead">Have a project in mind, need a visual identity, or want to collaborate? Get in touch and let's create something distinctive.</p>
+  <div class="actions"><a class="btn primary" href="https://www.fiverr.com/falzchannel" target="_blank" rel="noopener noreferrer">View services on Fiverr</a></div>
+  <ul class="channels" id="channels" hidden></ul>
+</div></section>
+</main>
+
+<footer><div class="wrap foot">
+  <div>© <span id="year"></span> CHAZART. Independent creative design studio.</div>
+  <a href="https://www.fiverr.com/falzchannel" target="_blank" rel="noopener noreferrer">Available for projects on Fiverr</a>
+</div></footer>
+
+<script>
+/* ===== Edit here ===== */
+// Contact channels: fill in to show them. Empty ones stay hidden.
+const CONTACT={email:"afuwwarta22@gmail.com",whatsapp:"6283145125122",phoneDisplay:"0831-4512-5122",instagram:"chzart.id"};
+// Works: [title, label, filter group, description]. Images are work-01.webp through work-19.webp in this order.
+const WORKS=[
+  ["CHIO Brand Identity", "Logo & branding", "branding", "A visual identity presentation showing logo design, brand applications and stationery mockups."],
+  ["Beebo Brand Identity", "Logo & branding", "branding", "A colorful brand identity presentation with logo variations, packaging and visual applications."],
+  ["FabaFit Brand Identity", "Logo & branding", "branding", "A fitness brand identity presentation featuring logo design and digital brand applications."],
+  ["Automotive Wrap — Concept 01", "Vehicle wrap", "wrap", "A custom automotive wrap design presentation featuring a race-inspired vehicle livery."],
+  ["Automotive Wrap — Concept 02", "Vehicle wrap", "wrap", "A custom car wrap concept presented through a clean side-view vehicle mockup."],
+  ["BABYMETAL Poster Artwork", "Poster design", "poster", "A high-energy music poster composition featuring bold typography and performance imagery."],
+  ["Blossom — Nature Poster", "Poster design", "poster", "A botanical editorial poster featuring a flower photograph and expressive nature-inspired typography."],
+  ["Cat Boxing — Character Poster", "Poster design", "poster", "A playful character poster featuring a colorful boxing cat illustration and bold graphic lettering."],
+  ["Quiet but Noisy — Concept Poster", "Poster design", "poster", "A monochrome conceptual poster combining expressive typography and photographic imagery."],
+  ["Love Kills Slowly", "Poster design", "poster", "A red-and-black conceptual poster using an eye motif, strong contrast and emotionally charged typography."],
+  ["Eye Vision — Editorial Poster", "Poster design", "poster", "An editorial-style composition exploring eyes and visual perception through a monochrome image grid."],
+  ["Hardwork — Graphic Poster", "Poster design", "poster", "A monochrome motivational poster combining distressed typography and dramatic illustration."],
+  ["Porsche — Automotive Poster", "Poster design", "poster", "A dynamic automotive promotional poster featuring a yellow performance car and bold typography."],
+  ["Under Over — Editorial Poster", "Poster design", "poster", "A cinematic monochrome poster using atmospheric imagery, layered composition and oversized modern typography."],
+  ["Agrios — Character Illustration", "Character design", "illustration", "A bold illustrated mascot character presented in a colorful graphic composition."],
+  ["Blackletter — Graphic Illustration", "Illustration", "illustration", "A black-and-white graphic artwork combining expressive blackletter forms and detailed illustration."],
+  ["Grizzly Heroes — Mascot Illustration", "Character design", "illustration", "A detailed mascot illustration with bold lettering and a dark, energetic visual treatment."],
+  ["Head Bones — Horror Illustration", "Illustration", "illustration", "A horror-inspired skull illustration with expressive lettering and a limited black, white and red palette."],
+  ["Lucky Cat — Character Illustration", "Character design", "illustration", "A colorful lucky cat character illustration with playful ornamental details and graphic styling."]
+];
+// Hero features: positions in WORKS (0 = first work). Pick any three.
+const FEATURED=[12,9,16];
+/* ===================== */
+const $=id=>document.getElementById(id);
+const viewer=$('viewer');
+const GROUPS=[
+  {key:'wrap',title:'Automotive Wrap Design',note:'Vehicle graphics & livery'},
+  {key:'poster',title:'Poster Design',note:'Music, campaign & editorial artwork'},
+  {key:'illustration',title:'Illustration',note:'Character & graphic illustration'},
+  {key:'branding',title:'Brand Identity',note:'Logo & visual identity'}
+];
+const workGroups=$('workGroups');
+GROUPS.forEach(group=>{
+  const items=WORKS.map((w,i)=>({w,i})).filter(item=>item.w[2]===group.key);
+  if(!items.length)return;
+  const section=document.createElement('div');
+  section.className='work-group';
+  section.innerHTML=`<div class="group-head"><h3>${group.title}</h3><span>${group.note} · ${String(items.length).padStart(2,'0')} works</span></div><ul class="grid" aria-label="${group.title}"></ul>`;
+  const list=section.querySelector('.grid');
+  items.forEach(({w,i})=>{
+    const n=String(i+1).padStart(2,'0'),li=document.createElement('li');
+    li.innerHTML=`<button class="work" data-i="${i}" aria-label="Open ${w[0]}"><span class="thumb ${w[2]==='poster'?'poster-frame':''}"><img loading="lazy" decoding="async" src="work-${n}.webp" alt="${w[0]} — ${w[1]} by CHAZART"></span><span class="cap"><b>${w[0]}</b><span>${w[1]}</span></span></button>`;
+    list.append(li);
+  });
+  workGroups.append(section);
+});
+$('feat').innerHTML=FEATURED.map(i=>`<li><button class="feat" data-i="${i}" aria-label="Open ${WORKS[i][0]}"><img decoding="async" fetchpriority="high" src="work-${String(i+1).padStart(2,'0')}.webp" alt="${WORKS[i][0]} — ${WORKS[i][1]} by CHAZART"><span>${WORKS[i][0]}</span></button></li>`).join('');
+const mqBrand='<span class="mqbrand"><img src="logo.png" alt=""><span>CHAZART</span></span>';
+$('mq').innerHTML=mqBrand.repeat(8);
+let cur=0;
+const visible=()=>[...workGroups.querySelectorAll('.work')].map(button=>+button.dataset.i);
+function show(i){
+  cur=i;const w=WORKS[i],list=visible(),pos=list.indexOf(i)+1;
+  $('vImg').src=`work-${String(i+1).padStart(2,'0')}.webp`;$('vImg').alt=`${w[0]} — ${w[1]} by CHAZART`;
+  $('vTitle').textContent=w[0];$('vDesc').textContent=w[3];
+  $('vMeta').textContent=`${pos} of ${list.length} · ${w[1]}`;
+}
+function step(d){const l=visible();if(l.length)show(l[(l.indexOf(cur)+d+l.length)%l.length])}
+document.addEventListener('click',e=>{const b=e.target.closest('.work,.feat');if(b){show(+b.dataset.i);viewer.showModal()}});
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('close').onclick=()=>viewer.close();
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()});
+viewer.addEventListener('close',()=>{$('vImg').removeAttribute('src')});
+document.addEventListener('keydown',e=>{if(!viewer.open)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+
+const ch=[];
+if(CONTACT.email)ch.push(['Email',CONTACT.email,`mailto:${CONTACT.email}`]);
+if(CONTACT.whatsapp)ch.push(['WhatsApp',CONTACT.phoneDisplay,`https://wa.me/${CONTACT.whatsapp}`]);
+if(CONTACT.instagram)ch.push(['Instagram','@'+CONTACT.instagram,`https://instagram.com/${CONTACT.instagram}`]);
+if(ch.length){$('channels').innerHTML=ch.map(c=>`<li><small>${c[0]}</small><a href="${c[2]}" target="_blank" rel="noopener noreferrer">${c[1]}</a></li>`).join('');$('channels').hidden=false}
+
+const menuBtn=$('menuBtn'),links=$('links');
+const setMenu=o=>{links.classList.toggle('open',o);menuBtn.textContent=o?'Close':'Menu';menuBtn.setAttribute('aria-expanded',String(o))};
+menuBtn.onclick=()=>setMenu(!links.classList.contains('open'));
+links.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+$('year').textContent=new Date().getFullYear();
+
+if(document.documentElement.classList.contains('loading')){
+  const loader=$('loader');let ended=false;
+  const finish=()=>{if(ended)return;ended=true;loader.classList.add('done');setTimeout(()=>{document.documentElement.classList.remove('loading');try{sessionStorage.setItem('cz-seen','1')}catch(e){}},500)};
+  const wait=new Promise(r=>setTimeout(r,LOADER_MS));
+  const loaded=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r));
+  Promise.all([wait,loaded]).then(finish);
+  setTimeout(finish,8000);
+}
+</script>
+</body>
+</html>
